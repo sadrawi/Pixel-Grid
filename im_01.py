@@ -95,7 +95,7 @@ if uploaded_file is not None:
     head[1].caption("Start")
     head[2].caption("Interval")
     head[3].caption("Points")
-    head[4].caption(f"Image size: {width} × {height} px")
+    # head[4].caption(f"Image size: {width} × {height} px")
 
     row = st.columns(INPUT_GRID, vertical_alignment="center")
     row[0].markdown("**X**")
