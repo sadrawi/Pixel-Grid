@@ -19,7 +19,6 @@ LOGO_HEIGHT_PX = 60  # display height of the i3L logo (smaller number = smaller 
 HEADER_IMAGE_HEIGHT_PX = 70  # display height of the SHL and BT logos (smaller number = smaller logos)
 HEADER_GAP_PX = 8  # vertical space between the i3L logo and the two logos below it
 HEADER_ROW_GAP_PX = 16  # horizontal space between the SHL and BT logos (smaller number = closer)
-INPUT_GRID = [1, 1, 1, 1, 1.]  # column widths: axis name, Start, Interval, Points, image size (bigger last number = narrower inputs)
 
 
 def trim_border(img, tolerance=10):
@@ -79,7 +78,6 @@ def render_header():
 
 
 render_header()
-
 st.title("Pixel Grid Inspector")
 
 
@@ -90,24 +88,24 @@ if uploaded_file is not None:
     img = Image.open(uploaded_file).convert("RGB")
     width, height = img.size
 
-    # Compact settings grid: one row per axis, one column per setting
-    head = st.columns(INPUT_GRID)
-    head[1].caption("Start")
-    head[2].caption("Interval")
-    head[3].caption("Points")
-    # head[4].caption(f"Image size: {width} × {height} px")
+    st.write(f"Image size: {width} x {height}")
 
-    row = st.columns(INPUT_GRID, vertical_alignment="center")
-    row[0].markdown("**X**")
-    x0 = row[1].number_input("Start X", 0, width-1, 5, step=1, label_visibility="collapsed")
-    dx = row[2].number_input("Interval X", 1, width, 50, step=1, label_visibility="collapsed")
-    nx = row[3].number_input("Number of points in X direction", 1, 100, 1, label_visibility="collapsed")
+    col1, col2, col3 = st.columns(3)
 
-    row = st.columns(INPUT_GRID, vertical_alignment="center")
-    row[0].markdown("**Y**")
-    y0 = row[1].number_input("Start Y", 0, height-1, 5, step=1, label_visibility="collapsed")
-    dy = row[2].number_input("Interval Y", 1, height, 50, step=1, label_visibility="collapsed")
-    ny = row[3].number_input("Number of points in Y direction", 1, 100, 1, label_visibility="collapsed")
+    with col1:
+        # st.subheader("Start Position")
+        x0 = st.number_input("Start X", 0, width-1, 5, step=1)
+        y0 = st.number_input("Start Y", 0, height-1, 5, step=1)
+
+    with col2:
+        # st.subheader("Interval")
+        dx = st.number_input("Interval X", 1, width, 50, step=1)
+        dy = st.number_input("Interval Y", 1, height, 50, step=1)
+
+    with col3:
+        # st.subheader("Point No")
+        nx = st.number_input("Number of points in X direction", 1, 100, 1)
+        ny = st.number_input("Number of points in Y direction", 1, 100, 1)
 
 
     # # Base point
