@@ -19,7 +19,7 @@ LOGO_HEIGHT_PX = 60  # display height of the i3L logo (smaller number = smaller 
 HEADER_IMAGE_HEIGHT_PX = 70  # display height of the SHL and BT logos (smaller number = smaller logos)
 HEADER_GAP_PX = 8  # vertical space between the i3L logo and the two logos below it
 HEADER_ROW_GAP_PX = 16  # horizontal space between the SHL and BT logos (smaller number = closer)
-INPUT_GRID = [0.3, 1, 1, 1, 1.]  # column widths: axis name, Start, Interval, Points, image size (bigger last number = narrower inputs)
+INPUT_GRID = [1, 1, 1, 1, 1.]  # column widths: axis name, Start, Interval, Points, image size (bigger last number = narrower inputs)
 
 
 def trim_border(img, tolerance=10):
